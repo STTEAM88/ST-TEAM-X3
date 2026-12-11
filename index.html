@@ -33,17 +33,39 @@
       pointer-events: none;
     }
 
-    .x3-bg-vignette {
+    /* Dhup-Thak Rhythmic Background Glow */
+    @keyframes bgDhupThak {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(1);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+      60% {
+        opacity: 0.65;
+        transform: scale(0.99);
+      }
+      82% {
+        opacity: 0.95;
+        transform: scale(1.02);
+      }
+    }
+
+    .x3-bg-dhup {
       position: fixed;
-      inset: 0;
+      inset: -10%;
       background:
-        radial-gradient(circle at 50% 45%, rgba(226, 232, 240, 0.13), transparent 55%),
-        radial-gradient(circle at 18% 82%, rgba(148, 163, 184, 0.12), transparent 45%),
-        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        radial-gradient(circle at 50% 45%, rgba(226, 232, 240, 0.22), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(148, 163, 184, 0.18), transparent 45%),
+        radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
       z-index: 2;
       pointer-events: none;
+      animation: bgDhupThak 1.35s ease-in-out infinite;
     }
 
     @keyframes silverGlow {
@@ -56,23 +78,23 @@
     }
 
     @keyframes scanSweep {
-      0% { top: -18%; opacity: 0; }
+      0% { top: -20%; opacity: 0; }
       15% { opacity: 0.95; }
       85% { opacity: 0.95; }
-      100% { top: 112%; opacity: 0; }
+      100% { top: 115%; opacity: 0; }
     }
 
-    @keyframes ringPulse {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.14); opacity: 0.35; }
-    }
-
-    @keyframes radarRotate {
+    @keyframes orbitSpin {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    /* Floating Silver Bubble with Scanner Ring */
+    @keyframes rayPulse {
+      0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.9; }
+      50% { transform: rotate(180deg) scale(1.08); opacity: 0.55; }
+    }
+
+    /* Floating Silver Bubble with Rotating Around-Logo Light */
     .x3-bubble {
       position: fixed;
       left: 0;
@@ -90,13 +112,22 @@
       cursor: pointer;
     }
 
-    .x3-bubble-scan-ring {
+    .x3-around-light {
       position: absolute;
-      inset: -6px;
+      inset: -7px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(248, 250, 252, 0.75);
+      background: conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.95),
+        rgba(148, 163, 184, 0.1),
+        rgba(56, 189, 248, 0.85),
+        rgba(148, 163, 184, 0.1),
+        rgba(255, 255, 255, 0.95)
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
       pointer-events: none;
-      animation: radarRotate 4s linear infinite, ringPulse 2s ease-in-out infinite;
+      animation: orbitSpin 2.4s linear infinite;
     }
 
     .x3-bubble-inner {
@@ -123,7 +154,7 @@
       position: fixed;
       left: 0;
       top: 0;
-      width: min(304px, calc(100vw - 18px));
+      width: min(308px, calc(100vw - 16px));
       border-radius: 18px;
       padding: 2.5px;
       background: linear-gradient(150deg, #f8fafc, #64748b, #e2e8f0, #94a3b8);
@@ -142,7 +173,6 @@
       overflow: hidden;
     }
 
-    /* Full-height Long Scan Line across Panel */
     .x3-long-scan {
       position: absolute;
       left: 0;
@@ -162,7 +192,6 @@
       animation: scanSweep 2.6s linear infinite;
     }
 
-    /* Corner Brackets */
     .x3-corner {
       position: absolute;
       width: 12px;
@@ -176,7 +205,6 @@
     .x3-bl { bottom: 6px; left: 6px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
     .x3-br { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
 
-    /* Header */
     .x3-head {
       display: flex;
       align-items: center;
@@ -200,21 +228,29 @@
       pointer-events: none;
     }
 
-    .x3-mini-ring {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, #ffffff, #94a3b8);
+    .x3-mini-holder {
+      position: relative;
+      width: 34px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
+    .x3-mini-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ffffff, transparent, #38bdf8, transparent, #ffffff);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      animation: orbitSpin 2.5s linear infinite;
+    }
+
     .x3-mini-core {
-      width: 100%;
-      height: 100%;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: #090c12;
       display: flex;
@@ -242,28 +278,6 @@
       border-radius: 6px;
     }
 
-    .x3-period-sub {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #94a3b8;
-      margin-bottom: 8px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .x3-period-sub strong {
-      color: #38bdf8;
-      font-size: 10.5px;
-      letter-spacing: 1px;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
-    }
-
     .hidden {
       display: none !important;
     }
@@ -280,8 +294,8 @@
 
     .x3-radar-box {
       position: relative;
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -291,16 +305,18 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 2px dashed rgba(226, 232, 240, 0.8);
-      animation: radarRotate 4.5s linear infinite;
+      background: conic-gradient(from 0deg, #ffffff, transparent 45%, #38bdf8, transparent 85%, #ffffff);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: orbitSpin 2.6s linear infinite;
     }
 
     .x3-radar-hub {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #2a3342, #07090f 80%);
-      border: 1.5px solid rgba(248, 250, 252, 0.65);
+      border: 1px solid rgba(248, 250, 252, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -376,117 +392,173 @@
       min-height: 12px;
     }
 
-    /* Compact Unlocked Mod Box (Matching Reference Screenshot) */
+    /* Clean Single-Signal Mod View */
     .x3-compact-box {
       position: relative;
       z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .x3-next-period-title {
+    .x3-period-card {
+      width: 100%;
+      background: rgba(9, 12, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 6px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      color: #f8fafc;
-      text-shadow: 0 0 10px rgba(248, 250, 252, 0.5);
+      font-size: 9px;
+      font-weight: 800;
     }
 
-    .x3-balls-row {
+    .x3-p-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .x3-p-now {
+      color: #cbd5e1;
+      font-size: 10px;
+    }
+
+    .x3-p-next {
+      color: #38bdf8;
+      font-size: 10.5px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Single Main Color Orb + Number */
+    .x3-main-pick {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin: 2px 0;
-    }
-
-    .x3-orb-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      gap: 14px;
+      background: rgba(11, 15, 23, 0.9);
+      border: 1.5px solid rgba(226, 232, 240, 0.45);
+      border-radius: 12px;
+      width: 100%;
+      padding: 9px 10px;
     }
 
     .x3-orb {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px;
+      font-size: 21px;
       font-weight: 900;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
     }
 
     .orb-green {
       background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 65%, #052e16 100%);
       border: 2px solid #4ade80;
-      box-shadow: 0 0 18px rgba(74, 222, 128, 0.75);
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
     }
 
     .orb-red {
       background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #450a0a 100%);
       border: 2px solid #f87171;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.75);
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.8);
     }
 
     .orb-violet {
       background: radial-gradient(circle at 30% 25%, #d8b4fe, #9333ea 65%, #2e1065 100%);
       border: 2px solid #c084fc;
-      box-shadow: 0 0 18px rgba(192, 132, 252, 0.75);
+      box-shadow: 0 0 20px rgba(192, 132, 252, 0.8);
     }
 
-    .x3-orb-tag {
+    .x3-pick-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .x3-pick-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.7px;
+    }
+
+    .x3-col-tag {
       font-family: 'Orbitron', sans-serif;
-      font-size: 8px;
+      font-size: 13px;
       font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 8px;
       letter-spacing: 0.8px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(203, 213, 225, 0.35);
-      color: #e2e8f0;
+    }
+
+    .t-green {
+      color: #4ade80;
+      background: rgba(20, 83, 45, 0.45);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+    }
+
+    .t-red {
+      color: #f87171;
+      background: rgba(127, 29, 29, 0.45);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
+    }
+
+    .t-violet {
+      color: #e879f9;
+      background: rgba(88, 28, 135, 0.45);
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
     }
 
     .x3-meta-strip {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      justify-content: space-between;
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
+      font-size: 9px;
       font-weight: 800;
       color: #cbd5e1;
-      background: rgba(9, 12, 18, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      border-radius: 999px;
-      padding: 3px 10px;
+      background: rgba(9, 12, 18, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 9px;
+      padding: 5px 10px;
     }
 
     .x3-meta-strip strong {
       color: #f8fafc;
+      font-size: 11px;
     }
 
-    .x3-size-pill {
+    .x3-size-banner {
+      width: 100%;
+      text-align: center;
       font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: #4ade80;
       background: rgba(20, 83, 45, 0.35);
       border: 1.5px solid rgba(74, 222, 128, 0.7);
       box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
-      padding: 4px 18px;
-      border-radius: 999px;
+      padding: 5px 14px;
+      border-radius: 10px;
     }
 
-    .x3-size-pill.big {
+    .x3-size-banner.big {
       color: #38bdf8;
       background: rgba(12, 74, 110, 0.35);
       border-color: rgba(56, 189, 248, 0.75);
@@ -498,14 +570,13 @@
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 7px;
-      margin-top: 2px;
     }
   </style>
 </head>
 <body>
 
   <canvas id="x3BgCanvas"></canvas>
-  <div class="x3-bg-vignette"></div>
+  <div class="x3-bg-dhup"></div>
 
   <template id="x3LogoTpl">
     <svg class="x3-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -524,16 +595,15 @@
     </svg>
   </template>
 
-  <!-- Movable Silver ST TEAM Bubble with Scanner Ring -->
+  <!-- Movable Silver ST TEAM Bubble with Rotating Around-Logo Light -->
   <div class="x3-bubble" id="x3Bubble">
-    <div class="x3-bubble-scan-ring"></div>
+    <div class="x3-around-light"></div>
     <div class="x3-bubble-inner" id="x3BubbleLogo"></div>
   </div>
 
   <!-- Movable Silver Mod Panel -->
   <div class="x3-panel" id="x3Panel">
     <div class="x3-panel-body">
-      <!-- Long Scan Line over Panel -->
       <div class="x3-long-scan"></div>
 
       <span class="x3-corner x3-tl"></span>
@@ -543,18 +613,13 @@
 
       <div class="x3-head" id="x3DragHead">
         <div class="x3-brand">
-          <div class="x3-mini-ring">
+          <div class="x3-mini-holder">
+            <div class="x3-mini-orbit"></div>
             <div class="x3-mini-core" id="x3HeadLogo"></div>
           </div>
           <div class="x3-title">ST-TEAM-X3</div>
         </div>
         <span class="x3-live-pill">● SILVER</span>
-      </div>
-
-      <!-- World-Time Period (Last 6-7 digits) -->
-      <div class="x3-period-sub">
-        <span>PERIOD ID:</span>
-        <strong id="x3PeriodShort">1050941</strong>
       </div>
 
       <!-- Access Key Lock View -->
@@ -578,30 +643,33 @@
         <div class="x3-err" id="x3Err"></div>
       </div>
 
-      <!-- Compact Color Mod View after Unlock -->
+      <!-- Clean Single-Signal Mod View after Unlock -->
       <div id="x3SignalView" class="x3-compact-box hidden">
-        <div class="x3-next-period-title">
-          NEXT PERIOD: <span id="x3NextPeriodTag">1050941</span>
+        <div class="x3-period-card">
+          <div class="x3-p-row">
+            <span style="color:#94a3b8;">PERIOD ID</span>
+            <span class="x3-p-now" id="x3PeriodNow">1050941</span>
+          </div>
+          <div class="x3-p-row">
+            <span style="color:#94a3b8;">NEXT PERIOD</span>
+            <span class="x3-p-next" id="x3PeriodNext">1050942</span>
+          </div>
         </div>
 
-        <div class="x3-balls-row">
-          <div class="x3-orb-wrap">
-            <div class="x3-orb orb-green" id="x3OrbLeft">7</div>
-            <span class="x3-orb-tag" id="x3OrbLeftTag">GREEN</span>
-          </div>
-          <div class="x3-orb-wrap">
-            <div class="x3-orb orb-red" id="x3OrbRight">2</div>
-            <span class="x3-orb-tag" id="x3OrbRightTag">RED</span>
+        <div class="x3-main-pick">
+          <div class="x3-orb orb-green" id="x3MainOrb">7</div>
+          <div class="x3-pick-info">
+            <span class="x3-pick-sub">SINGLE COLOR PICK</span>
+            <span class="x3-col-tag t-green" id="x3MainColorTag">GREEN</span>
           </div>
         </div>
 
         <div class="x3-meta-strip">
           <span>30S SYNC: <strong id="x3SecLeft">30s</strong></span>
-          <span>•</span>
           <span>ACC: <strong id="x3AccTag">94%</strong></span>
         </div>
 
-        <div class="x3-size-pill" id="x3SizePill">SMALL</div>
+        <div class="x3-size-banner" id="x3SizeBanner">BIG</div>
 
         <div class="x3-footer-btns">
           <button class="x3-btn-silver" onclick="syncX3Now()">AUTO SYNC</button>
@@ -618,7 +686,6 @@
     const CYCLE_SEC = 30;
     let lastSlot = -1;
 
-    /* Live World-Time Slot (UTC 30s cycle) */
     function getWorldSlot() {
       const nowSec = Math.floor(Date.now() / 1000);
       const slot = Math.floor(nowSec / CYCLE_SEC);
@@ -626,31 +693,33 @@
       return { slot, rem };
     }
 
-    /* Last 6-7 digits live period synced with world time */
-    function getLiveShortPeriod(slot) {
+    function getShortPeriod(slot) {
       return String(1000000 + (slot % 8999999));
     }
 
-    function getOrbStyle(num) {
-      if (num === 0 || num === 5) return { label: 'VIOLET', cls: 'x3-orb orb-violet' };
-      if (num % 2 === 0) return { label: 'RED', cls: 'x3-orb orb-red' };
-      return { label: 'GREEN', cls: 'x3-orb orb-green' };
+    function getColorData(num) {
+      if (num === 0 || num === 5) {
+        return { label: 'VIOLET', orbCls: 'x3-orb orb-violet', tagCls: 'x3-col-tag t-violet' };
+      }
+      if (num % 2 === 0) {
+        return { label: 'RED', orbCls: 'x3-orb orb-red', tagCls: 'x3-col-tag t-red' };
+      }
+      return { label: 'GREEN', orbCls: 'x3-orb orb-green', tagCls: 'x3-col-tag t-green' };
     }
 
-    function calcX3Data(slot) {
-      const n1 = Math.abs((slot * 7 + 3) % 10);
-      const n2 = Math.abs((slot * 4 + 2) % 10);
-      const size = (n1 + n2) % 2 === 0 ? 'SMALL' : 'BIG';
+    function calcX3Signal(slot) {
+      const num = Math.abs((slot * 7 + 3) % 10);
+      const size = num >= 5 ? 'BIG' : 'SMALL';
       const acc = 88 + Math.abs((slot * 3) % 9);
-      return { n1, n2, size, acc };
+      return { num, size, acc };
     }
 
-    /* Distinct Silver Background: Subtle Grid Pulses & Floating Silver Dust */
-    function startX3Background() {
+    /* Dhup-Thak Pulsing Rings in Background */
+    function startX3DhupBackground() {
       const canvas = document.getElementById('x3BgCanvas');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0;
-      let dust = [];
+      let beat = 0;
 
       function resize() {
         w = canvas.width = window.innerWidth;
@@ -660,30 +729,24 @@
       resize();
       window.addEventListener('resize', resize);
 
-      dust = Array.from({ length: 26 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 1.2 + Math.random() * 2,
-        vy: -0.35 - Math.random() * 0.65,
-        alpha: 0.2 + Math.random() * 0.45
-      }));
-
       setInterval(() => {
         ctx.clearRect(0, 0, w, h);
+        beat += 0.14;
+        const pulse = (Math.sin(beat * 2.2) + 1) * 0.5;
+        const radius = 70 + pulse * 140;
 
-        for (let i = 0; i < dust.length; i++) {
-          const p = dust[i];
-          p.y += p.vy;
-          if (p.y < -8) {
-            p.y = h + 8;
-            p.x = Math.random() * w;
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(226, 232, 240, ${p.alpha})`;
-          ctx.fill();
-        }
-      }, 36);
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(226, 232, 240, ${0.12 + pulse * 0.24})`;
+        ctx.lineWidth = 2 + pulse * 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, radius * 0.58, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(148, 163, 184, ${0.1 + pulse * 0.2})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }, 33);
     }
 
     function mountX3Logos() {
@@ -717,35 +780,29 @@
     }
 
     function renderX3Slot(slot) {
-      const shortP = getLiveShortPeriod(slot);
-      document.getElementById('x3PeriodShort').textContent = shortP;
-      document.getElementById('x3NextPeriodTag').textContent = shortP;
+      document.getElementById('x3PeriodNow').textContent = getShortPeriod(slot);
+      document.getElementById('x3PeriodNext').textContent = getShortPeriod(slot + 1);
 
-      const d = calcX3Data(slot);
-      const s1 = getOrbStyle(d.n1);
-      const s2 = getOrbStyle(d.n2);
+      const d = calcX3Signal(slot);
+      const col = getColorData(d.num);
 
-      const orbL = document.getElementById('x3OrbLeft');
-      orbL.textContent = String(d.n1);
-      orbL.className = s1.cls;
-      document.getElementById('x3OrbLeftTag').textContent = s1.label;
+      const orb = document.getElementById('x3MainOrb');
+      orb.textContent = String(d.num);
+      orb.className = col.orbCls;
 
-      const orbR = document.getElementById('x3OrbRight');
-      orbR.textContent = String(d.n2);
-      orbR.className = s2.cls;
-      document.getElementById('x3OrbRightTag').textContent = s2.label;
+      const tag = document.getElementById('x3MainColorTag');
+      tag.textContent = col.label;
+      tag.className = col.tagCls;
 
       document.getElementById('x3AccTag').textContent = `${d.acc}%`;
 
-      const pill = document.getElementById('x3SizePill');
-      pill.textContent = d.size;
-      pill.className = d.size === 'BIG' ? 'x3-size-pill big' : 'x3-size-pill';
+      const banner = document.getElementById('x3SizeBanner');
+      banner.textContent = d.size;
+      banner.className = d.size === 'BIG' ? 'x3-size-banner big' : 'x3-size-banner';
     }
 
     function syncX3Engine() {
       const { slot, rem } = getWorldSlot();
-      document.getElementById('x3PeriodShort').textContent = getLiveShortPeriod(slot);
-
       const secEl = document.getElementById('x3SecLeft');
       if (secEl) {
         secEl.textContent = `${String(rem).padStart(2, '0')}s`;
@@ -818,7 +875,7 @@
     }
 
     (function initX3() {
-      startX3Background();
+      startX3DhupBackground();
       mountX3Logos();
 
       const bubble = document.getElementById('x3Bubble');
