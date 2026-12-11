@@ -33,7 +33,6 @@
       pointer-events: none;
     }
 
-    /* Dhup-Thak Rhythmic Background Glow */
     @keyframes bgDhupThak {
       0%, 100% {
         opacity: 0.55;
@@ -89,12 +88,6 @@
       100% { transform: rotate(360deg); }
     }
 
-    @keyframes rayPulse {
-      0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.9; }
-      50% { transform: rotate(180deg) scale(1.08); opacity: 0.55; }
-    }
-
-    /* Floating Silver Bubble with Rotating Around-Logo Light */
     .x3-bubble {
       position: fixed;
       left: 0;
@@ -149,12 +142,11 @@
       display: block;
     }
 
-    /* Compact Silver Mod Panel */
     .x3-panel {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(308px, calc(100vw - 16px));
+      width: min(312px, calc(100vw - 16px));
       border-radius: 18px;
       padding: 2.5px;
       background: linear-gradient(150deg, #f8fafc, #64748b, #e2e8f0, #94a3b8);
@@ -282,7 +274,6 @@
       display: none !important;
     }
 
-    /* Lock View */
     .x3-lock {
       display: flex;
       flex-direction: column;
@@ -392,7 +383,6 @@
       min-height: 12px;
     }
 
-    /* Clean Single-Signal Mod View */
     .x3-compact-box {
       position: relative;
       z-index: 10;
@@ -402,18 +392,16 @@
       gap: 7px;
     }
 
+    /* Clear & Prominent Period Numbers */
     .x3-period-card {
       width: 100%;
-      background: rgba(9, 12, 18, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 10px;
-      padding: 6px 9px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92), rgba(9, 12, 18, 0.95));
+      border: 1px solid rgba(203, 213, 225, 0.38);
+      border-radius: 11px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 800;
+      gap: 5px;
     }
 
     .x3-p-row {
@@ -422,18 +410,32 @@
       align-items: center;
     }
 
+    .x3-p-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+
     .x3-p-now {
-      color: #cbd5e1;
-      font-size: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #f8fafc;
+      text-shadow: 0 0 10px rgba(248, 250, 252, 0.45);
     }
 
     .x3-p-next {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
       color: #38bdf8;
-      font-size: 10.5px;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
     }
 
-    /* Single Main Color Orb + Number */
     .x3-main-pick {
       display: flex;
       align-items: center;
@@ -543,26 +545,40 @@
       font-size: 11px;
     }
 
-    .x3-size-banner {
+    /* Sleek & Professional BIG / SMALL Module */
+    .x3-size-pro {
       width: 100%;
-      text-align: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      color: #4ade80;
-      background: rgba(20, 83, 45, 0.35);
-      border: 1.5px solid rgba(74, 222, 128, 0.7);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.35);
-      padding: 5px 14px;
-      border-radius: 10px;
+      position: relative;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(11, 15, 23, 0.98));
+      border: 1.5px solid rgba(226, 232, 240, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+      border-radius: 11px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .x3-size-banner.big {
-      color: #38bdf8;
-      background: rgba(12, 74, 110, 0.35);
-      border-color: rgba(56, 189, 248, 0.75);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    .x3-size-caption {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: #94a3b8;
+    }
+
+    .x3-size-word {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #4ade80;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.65);
+    }
+
+    .x3-size-word.big {
+      color: #f8fafc;
+      text-shadow: 0 0 14px rgba(248, 250, 252, 0.75);
     }
 
     .x3-footer-btns {
@@ -595,13 +611,11 @@
     </svg>
   </template>
 
-  <!-- Movable Silver ST TEAM Bubble with Rotating Around-Logo Light -->
   <div class="x3-bubble" id="x3Bubble">
     <div class="x3-around-light"></div>
     <div class="x3-bubble-inner" id="x3BubbleLogo"></div>
   </div>
 
-  <!-- Movable Silver Mod Panel -->
   <div class="x3-panel" id="x3Panel">
     <div class="x3-panel-body">
       <div class="x3-long-scan"></div>
@@ -622,7 +636,6 @@
         <span class="x3-live-pill">● SILVER</span>
       </div>
 
-      <!-- Access Key Lock View -->
       <div id="x3LockView" class="x3-lock">
         <div class="x3-radar-box">
           <div class="x3-radar-spin"></div>
@@ -643,15 +656,14 @@
         <div class="x3-err" id="x3Err"></div>
       </div>
 
-      <!-- Clean Single-Signal Mod View after Unlock -->
       <div id="x3SignalView" class="x3-compact-box hidden">
         <div class="x3-period-card">
           <div class="x3-p-row">
-            <span style="color:#94a3b8;">PERIOD ID</span>
+            <span class="x3-p-lbl">PERIOD ID</span>
             <span class="x3-p-now" id="x3PeriodNow">1050941</span>
           </div>
           <div class="x3-p-row">
-            <span style="color:#94a3b8;">NEXT PERIOD</span>
+            <span class="x3-p-lbl">NEXT PERIOD</span>
             <span class="x3-p-next" id="x3PeriodNext">1050942</span>
           </div>
         </div>
@@ -669,7 +681,10 @@
           <span>ACC: <strong id="x3AccTag">94%</strong></span>
         </div>
 
-        <div class="x3-size-banner" id="x3SizeBanner">BIG</div>
+        <div class="x3-size-pro">
+          <span class="x3-size-caption">ZONE SIGNAL</span>
+          <span class="x3-size-word big" id="x3SizeWord">BIG</span>
+        </div>
 
         <div class="x3-footer-btns">
           <button class="x3-btn-silver" onclick="syncX3Now()">AUTO SYNC</button>
@@ -714,7 +729,6 @@
       return { num, size, acc };
     }
 
-    /* Dhup-Thak Pulsing Rings in Background */
     function startX3DhupBackground() {
       const canvas = document.getElementById('x3BgCanvas');
       const ctx = canvas.getContext('2d');
@@ -796,9 +810,9 @@
 
       document.getElementById('x3AccTag').textContent = `${d.acc}%`;
 
-      const banner = document.getElementById('x3SizeBanner');
-      banner.textContent = d.size;
-      banner.className = d.size === 'BIG' ? 'x3-size-banner big' : 'x3-size-banner';
+      const word = document.getElementById('x3SizeWord');
+      word.textContent = d.size;
+      word.className = d.size === 'BIG' ? 'x3-size-word big' : 'x3-size-word';
     }
 
     function syncX3Engine() {
